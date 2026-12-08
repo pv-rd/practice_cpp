@@ -23,8 +23,8 @@ int N(int S, int * coins, int Q)
 
 int main()
 {
-    int coins[] = {1};
-    int Q = 1;
-    int S = 5;
+    int coins[] = {1, 2, 5};
+    int Q = 3;
+    int S = 12;
     std::cout << N(S, coins, Q);
 }

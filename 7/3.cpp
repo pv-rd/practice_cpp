@@ -93,8 +93,26 @@ Leaf * find(Leaf * root, int val)
     if (val > root->value) return find(root->right, val);
 }
 
+void print(Leaf * root, int align = 0)
+{
+    if (root == nullptr) return;
+    for (int i = 0; i < align; i++) std::cout << "|";
+    std::cout << "~" <<root->value;
+    std::cout << std::endl;
+    print(root->left, align+1);
+    print(root->right, align + 1);
+}
+
 int main()
 {
-
+    Leaf * root = add(nullptr, 10);
+    print(root); std::cout << std::endl;
+    Leaf * child1 = add(root, 2);
+    print(root); std::cout << std::endl;
+    Leaf * child2 = add(root, 11);
+    print(root); std::cout << std::endl;
+    del(root, child1);
+    if (find(root, 11) == child2) std::cout << "Found\n"; std::cout << std::endl;
+    print(root);
     return 0;
 }

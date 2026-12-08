@@ -28,5 +28,5 @@ int main()
         {4, 2, -1} 
     };
 
-    std::cout  << f(0, 26, vars);
+    std::cout  << f(1, 2, vars);
 }
